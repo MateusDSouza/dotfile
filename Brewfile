@@ -4,6 +4,7 @@
 # Check:   brew bundle check --file=Brewfile
 
 tap "hashicorp/tap"
+tap "docker/tap"
 
 # ── Core CLI ────────────────────────────────────────────────
 brew "git"
@@ -40,6 +41,7 @@ brew "kubectx"         # kubectx + kubens
 brew "helm"
 brew "kind"
 brew "cloud-provider-kind"
+brew "kubebuilder"      # SDK for building Kubernetes APIs/CRDs
 brew "hashicorp/tap/terraform"
 
 # ── AI tools ────────────────────────────────────────────────
@@ -52,6 +54,7 @@ if OS.mac?
   cask "visual-studio-code"
   cask "docker-desktop"  # ships the docker CLI; don't also install the `docker` formula
   cask "font-jetbrains-mono-nerd-font"
+  cask "docker/tap/sbx"  # Docker Sandboxes for AI agents; macOS-only cask (Apple Silicon, Sonoma+)
 end
 
 # VS Code extensions live in vscode/extensions.txt (shared with Windows)

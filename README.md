@@ -37,6 +37,13 @@ git clone https://github.com/MateusDSouza/dotfiles ~/dotfiles
 ~/dotfiles/bootstrap.sh
 ```
 
+Before step 2, make sure the Windows clock is correct. WSL takes its time from Windows, and apt
+refuses Ubuntu's package lists with `Release file ... is not valid yet` if the clock is behind:
+
+- Settings → Time & language → Date & time: turn on **Set time automatically** and
+  **Set time zone automatically**, then click **Sync now**.
+- Run `wsl --shutdown`, reopen Ubuntu, and check that `date` shows the real local time.
+
 `bootstrap.sh` first runs `preflight.sh`, which checks that every repository the install downloads from
 (apt, Homebrew, GitHub, PyPI, the VS Code Marketplace, Docker, Snap) is reachable. If one isn't, it stops
 before installing anything and tells you which. You can also run it on its own with `just preflight`.
@@ -58,6 +65,7 @@ git config -f ~/.gitconfig.local user.email "you@example.com"
 | Terminal | Ghostty | Ghostty (snap) | Windows Terminal → WSL |
 | VS Code | cask | snap | winget |
 | Docker | Docker Desktop | Docker Engine | Docker Desktop (WSL integration) |
+| Docker Sandboxes (`sbx`) | cask (Apple Silicon) | `.deb` (`just sbx`) | winget + `.deb` inside WSL |
 | Shell, configs | stow symlinks | stow symlinks | stow symlinks, inside WSL |
 | Python 3.14 + tools | uv | uv | uv, inside WSL |
 

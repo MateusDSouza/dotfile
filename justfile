@@ -9,7 +9,7 @@ default:
     @just --list
 
 # Everything, in order. Idempotent.
-install: brew link python apps-linux vscode
+install: brew link python apps-linux sbx vscode
     @echo "✔ install complete"
 
 # Install/upgrade the CLI tools (and macOS apps) in the Brewfile
@@ -40,6 +40,20 @@ apps-linux:
       sudo usermod -aG docker "$USER"   # takes effect after you log out and back in
     fi
     echo "✔ linux apps ready"
+
+# Docker Sandboxes on Ubuntu/WSL (macOS gets it from the Brewfile cask). Upstream ships .debs for 24.04 and 26.04.
+sbx:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    [ "$(uname -s)" = Linux ] || exit 0
+    command -v sbx >/dev/null && exit 0
+    . /etc/os-release
+    deb="DockerSandboxes-linux-$(dpkg --print-architecture)-ubuntu${VERSION_ID//./}.deb"
+    tmp=$(mktemp -d)
+    curl -fsSL -o "$tmp/$deb" "https://github.com/docker/sbx-releases/releases/latest/download/$deb"
+    sudo apt-get install -y "$tmp/$deb"
+    rm -rf "$tmp"
+    echo "✔ sbx ready"
 
 # Symlink configs into $HOME (backs up existing real files to *.bak first)
 link:
@@ -101,4 +115,4 @@ capture:
 # Report anything missing
 check:
     brew bundle check --file=Brewfile --verbose || true
-    @for c in uv python3 kubectl k9s kubectx kind cloud-provider-kind docker go just navi fzf tmux code; do command -v $c >/dev/null && echo "✔ $c" || echo "✘ $c"; done
+    @for c in uv python3 kubectl k9s kubectx kind cloud-provider-kind kubebuilder docker sbx go just navi fzf tmux code; do command -v $c >/dev/null && echo "✔ $c" || echo "✘ $c"; done

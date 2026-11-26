@@ -16,7 +16,8 @@ $apps = @(
     "Git.Git",
     "Microsoft.WindowsTerminal",
     "Microsoft.VisualStudioCode",
-    "Docker.DockerDesktop"   # enables `docker` inside WSL via its WSL integration
+    "Docker.DockerDesktop",  # enables `docker` inside WSL via its WSL integration
+    "Docker.sbx"             # Docker Sandboxes CLI: isolated containers for AI coding agents
 )
 foreach ($id in $apps) {
     Log "Installing $id"
